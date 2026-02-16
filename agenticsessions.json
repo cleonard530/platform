@@ -1,0 +1,67 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "vteam.ambient-code/v1alpha1",
+            "kind": "AgenticSession",
+            "metadata": {
+                "annotations": {
+                    "ambient-code.io/runner-sa": "ambient-session-session-1771015827",
+                    "ambient-code.io/runner-token-secret": "ambient-runner-token-session-1771015827"
+                },
+                "creationTimestamp": "2026-02-13T20:50:27Z",
+                "generation": 1,
+                "name": "session-1771015827",
+                "namespace": "ambient-code",
+                "resourceVersion": "1133",
+                "uid": "3f60c270-a3d6-417b-8c36-dfd896b327ab"
+            },
+            "spec": {
+                "displayName": "testing_local",
+                "interactive": true,
+                "llmSettings": {
+                    "maxTokens": 4000,
+                    "model": "claude-sonnet-4-5",
+                    "temperature": 0.7
+                },
+                "timeout": 300,
+                "userContext": {
+                    "displayName": "system:serviceaccount:ambient-code:test-user",
+                    "groups": [],
+                    "userId": "system-serviceaccount-ambient-code-test-user"
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-02-13T20:50:27Z",
+                        "message": "No repositories defined",
+                        "reason": "NoRepos",
+                        "status": "True",
+                        "type": "ReposReconciled"
+                    },
+                    {
+                        "lastTransitionTime": "2026-02-13T20:50:27Z",
+                        "message": "No workflow selected",
+                        "reason": "NotConfigured",
+                        "status": "True",
+                        "type": "WorkflowReconciled"
+                    },
+                    {
+                        "lastTransitionTime": "2026-02-13T20:50:27Z",
+                        "message": "Secret ambient-runner-secrets missing",
+                        "reason": "RunnerSecretMissing",
+                        "status": "False",
+                        "type": "SecretsReady"
+                    }
+                ],
+                "phase": "Pending",
+                "startTime": "2026-02-13T20:50:27Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
