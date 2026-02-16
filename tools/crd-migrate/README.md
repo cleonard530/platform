@@ -103,6 +103,17 @@ python show_tables.py
 
 Uses the same `DATABASE_URL` as the migration tool.
 
+## Tests
+
+Unit tests live in the project `tests/` folder. They cover JSON parsing, filtering by kind, and error cases. Integration tests (EnsureSchema + upserts) run only when `TEST_DATABASE_URL` is set and `-short` is not used.
+
+```bash
+cd tests/crd_migrate
+go test -v -short .                    # unit only (no DB)
+go test -v .                           # unit + integration (requires TEST_DATABASE_URL)
+TEST_DATABASE_URL="postgres://..." go test -v .
+```
+
 ## Schema
 
 - **agentic_sessions**: `id`, `name`, `namespace`, `crd_uid`, `spec` (JSONB), `status` (JSONB), `metadata_annotations`, `metadata_labels`, `created_at`, `updated_at`. Unique on `(namespace, name)`.
